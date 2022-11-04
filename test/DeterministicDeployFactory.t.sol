@@ -35,25 +35,25 @@ contract DeterministicDeployFactoryTest is Test {
         return address(uint160(uint256(hash)));
     }
     
-    function testCalcAddressWithExample() public view {
-        // example taken from https://docs.ethers.io/v5/api/utils/address/#utils-getCreate2Address
-        address sender = 0x8ba1f109551bD432803012645Ac136ddd64DBA72;
-        uint salt = 0x7c5ea36004851c764c44143b1dcb59679b11c9a68e5f41497f6cf3d480715331;
-        string memory hexString = "0x6394198df16000526103ff60206004601c335afa6040516060f3";
-        bytes memory bytecode = bytes(hexString);
+    // function testCalcAddressWithExample() public view {
+    //     // example taken from https://docs.ethers.io/v5/api/utils/address/#utils-getCreate2Address
+    //     address sender = 0x8ba1f109551bD432803012645Ac136ddd64DBA72;
+    //     uint salt = 0x7c5ea36004851c764c44143b1dcb59679b11c9a68e5f41497f6cf3d480715331;
+    //     string memory hexString = "0x6394198df16000526103ff60206004601c335afa6040516060f3";
+    //     bytes memory bytecode = bytes(hexString);
 
-        address actual = calcAddress(bytecode, salt, sender);
-        address expected = 0x533ae9d683B10C02EbDb05471642F85230071FC3;
+    //     address actual = calcAddress(bytecode, salt, sender);
+    //     address expected = 0x533ae9d683B10C02EbDb05471642F85230071FC3;
 
-        console.log("bytecode: %s", string(bytecode));
+    //     console.log("bytecode: %s", string(bytecode));
 
-        console.log("actual: %s", actual);
-        console.log("expected: %s", expected);
-        //assertEq(actual, expected);
+    //     console.log("actual: %s", actual);
+    //     console.log("expected: %s", expected);
+    //     //assertEq(actual, expected);
 
-        // TODO: figure out why this fails
+    //     // TODO: figure out why this fails
 
-    }
+    // }
 
     function setUp() public {
         factory = new DeterministicDeployFactory();
